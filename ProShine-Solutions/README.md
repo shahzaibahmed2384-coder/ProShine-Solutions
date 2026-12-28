@@ -8,7 +8,7 @@ Static website for ProShine Solutions: doorstep solar panel, sofa and car cleani
 index.html              page content, menu, inquiry form
 assets/style.css        design and layout
 assets/motion.js        live water, steam, spray and shine drawn over the photos
-images/                 photos used on the site
+images/                 photos used on the site (factory-solar.jpg: Pexels photo 29923357, Pexels License)
 .nojekyll               tells GitHub Pages to serve files as they are
 ```
 
