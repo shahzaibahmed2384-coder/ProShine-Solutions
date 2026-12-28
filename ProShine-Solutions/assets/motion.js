@@ -10,6 +10,7 @@ const rnd = (a, b) => a + Math.random() * (b - a);
 const SCENES = {
   worker: { w: 932, h: 552, cut: 104, shape: [[116,139],[118,120],[121,98],[128,76],[142,58],[162,46],[186,41],[208,44],[226,53],[240,68],[249,86],[254,104],[270,107],[283,112],[268,116],[252,118],[258,140],[264,160],[258,172],[256,192],[250,212],[238,219],[222,217],[212,232],[235,246],[268,252],[300,290],[345,294],[380,305],[430,322],[462,328],[520,333],[545,345],[690,268],[835,205],[842,184],[930,183],[932,218],[880,214],[720,270],[690,292],[555,362],[520,390],[480,385],[440,405],[240,490],[215,502],[228,552],[0,552],[0,262],[40,230],[75,222],[120,205],[138,190],[145,168],[130,158]] },
   panel: { w: 800, h: 500, cut: 0 },
+  garden: { w: 1000, h: 667, cut: 108, front: 1, shape: [[610,108],[609,92],[609,84],[611,77],[612,70],[616,65],[623,62],[628,61],[634,57],[641,55],[646,53.5],[654,55],[662,59],[669,65],[674,73],[677,82],[678,89],[687,93],[694,97],[697,101],[695,105],[690,107],[684,108],[682,118],[675,126],[650,130],[620,128],[612,116]] },
   factory: { w: 1920, h: 1080, cut: 0 },
   sofa: { w: 1280, h: 800, cut: 100, front: 1, shape: [[527,106],[528,96],[531,83],[537,69],[545,56],[551,46],[559,36],[570,26],[583,19],[595,16],[608,15],[621,17],[634,19],[647,21],[660,25],[672,32],[681,41],[688,52],[694,67],[700,85],[705,100],[707,115],[700,146],[672,150],[650,180],[640,205],[645,250],[646,310],[650,370],[645,465],[560,480],[440,460],[380,420],[250,400],[208,350],[215,315],[240,270],[300,180],[350,128],[400,110],[460,103]] },
   car: { w: 678, h: 423, cut: 84, front: 1, shape: [[0,84],[11,78],[22,72.5],[45,64.5],[67,59],[90,56],[121,53.7],[157,52.8],[188,53.7],[224,56.8],[250,60],[262,60.5],[284,62],[300,69],[312,90],[320,126],[300,140],[150,140],[0,140]] }
@@ -99,6 +100,20 @@ function jet(nx, ny, tx, ty, spread) {
   };
 }
 const steam = (x, y, n, r) => cloud(n, p => Object.assign(p, { x: x + rnd(-34, 34), y: y + rnd(-10, 12), vx: rnd(-70, 150), vy: rnd(-380, -150), r: rnd(r * .5, r), grow: 2.2, life: rnd(2.6, 5), a: .8, s: rnd(0, 6), sway: 26 }));
+/* dry leaves pushed along by the blower: lift, tumble, land */
+function leaves(x, y, n) {
+  const C = ['#8a5a2b', '#a8662c', '#6f4a26', '#b98442', '#7d6a35'];
+  const born = l => Object.assign(l, { t: 0, life: rnd(1.1, 2.4), x: x - rnd(0, 110), y: y + rnd(5, 55), vx: rnd(-330, -120), vy: rnd(-190, -30), r: rnd(2.6, 5.4), a: rnd(0, TAU), spin: rnd(-7, 7), f: rnd(4, 9), c: C[Math.random() * C.length | 0] });
+  const L = Array.from({ length: n }, () => { const l = born({}); l.t = rnd(0, l.life); return l; });
+  return (g, dt) => { for (const l of L) {
+    l.t += dt; if (l.t > l.life) born(l);
+    const k = l.t / l.life, px = l.x + l.vx * l.t * (1 - k * .3), py = Math.min(l.y + 60, l.y + l.vy * l.t + 130 * l.t * l.t);
+    g.save(); g.translate(px, py); g.rotate(l.a + l.spin * l.t); g.scale(1, .25 + .75 * Math.abs(Math.cos(l.f * l.t)));
+    g.globalAlpha = Math.min(1, k * 8, (1 - k) * 4); g.fillStyle = l.c;
+    g.beginPath(); g.moveTo(-l.r * 1.5, 0); g.quadraticCurveTo(-l.r * .2, -l.r * 1.1, l.r * 1.5, 0); g.quadraticCurveTo(-l.r * .2, l.r * 1.1, -l.r * 1.5, 0); g.fill();
+    g.strokeStyle = 'rgba(40,22,8,.55)'; g.lineWidth = .5; g.beginPath(); g.moveTo(-l.r * 1.7, 0); g.lineTo(l.r * 1.3, 0); g.stroke(); g.restore();
+  } };
+}
 function motes(n, x0, y0, x1, y1) {
   const M = Array.from({ length: n }, () => ({ x: rnd(x0, x1), y: rnd(y0, y1), s: rnd(0, 6), r: rnd(1.4, 4) }));
   return (g, dt, T) => { for (const m of M) { m.y -= dt * 7; if (m.y < y0) m.y = y1; soft(g, m.x + Math.sin(T * .5 + m.s) * 18, m.y, m.r * 2, .5 + .5 * Math.sin(T + m.s)); } };
@@ -106,6 +121,7 @@ function motes(n, x0, y0, x1, y1) {
 const EFFECTS = {
   worker: s => [water([300, 110, 932, 540], 78, -.2, 8), glint(s, 6), cloud(9, p => Object.assign(p, { x: rnd(850, 930), y: rnd(205, 235), vx: rnd(-60, 10), vy: rnd(10, 60), r: rnd(14, 28), grow: 1.4, life: rnd(1, 2), a: .4, s: rnd(0, 6), sway: 6 }))],
   panel: s => [water([20, 10, 780, 490], 84, -.2, 7.5), glint(s, 5)],
+  garden: () => [cloud(12, p => Object.assign(p, { x: rnd(300, 395), y: rnd(545, 600), vx: rnd(-280, -120), vy: rnd(-60, 10), r: rnd(16, 34), grow: 2, life: rnd(1.2, 2.6), a: .42, s: rnd(0, 6), sway: 8 })), leaves(400, 550, 44)],
   factory: s => [glint(s, 5), cloud(7, p => Object.assign(p, { x: rnd(-200, 1700), y: rnd(100, 1100), vx: rnd(260, 520), vy: rnd(-60, 10), r: rnd(150, 300), grow: .6, life: rnd(7, 13), a: .38, s: rnd(0, 6), sway: 20 }))],
   sofa: () => [motes(34, 700, 60, 1240, 520), steam(700, 725, 54, 66)],
   car: () => [jet(337, 134, 196, 236, 38), water([20, 120, 190, 200], 7, -.1, 2)]
@@ -133,6 +149,7 @@ function build(fig) {
   new ResizeObserver(() => { size(); if (still()) paint(p, .016); }).observe(fig); size();
   new IntersectionObserver(e => { p.seen = e[e.length - 1].isIntersecting; wake(); }).observe(fig);
   const zone = fig.closest('section, .panel') || fig;
+  for (let n = fig.closest(".panel"); n && (n = n.nextElementSibling);) if (n.matches(".panel")) { p.next = n; break; }
   zone.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const r = fig.getBoundingClientRect(); p.mx = Math.max(-1, Math.min(1, (e.clientX - r.left) / r.width * 2 - 1)); p.my = Math.max(-1, Math.min(1, (e.clientY - r.top) / r.height * 2 - 1)); });
   zone.addEventListener('pointerleave', () => { p.mx = p.my = 0; });
   pops.push(p); paint(p, .016);
@@ -147,7 +164,8 @@ let raf = 0, last = 0;
 function loop(now) {
   raf = 0; const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; let any = false;
   for (const p of pops) if (p.seen) {
-    any = true; p.T += dt; paint(p, dt);
+    any = true; if (p.next && p.next.getBoundingClientRect().top <= p.fig.getBoundingClientRect().top) continue; /* covered by the next panel */
+    p.T += dt; paint(p, dt);
     p.tx += (p.mx - p.tx) * Math.min(1, dt * 4); p.ty += (p.my - p.ty) * Math.min(1, dt * 4);
     const r = p.fig.getBoundingClientRect(), v = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
     p.body.style.transform = `perspective(1300px) rotateX(${(-p.ty * 5 + v * 9).toFixed(2)}deg) rotateY(${(p.tx * 8 + Math.sin(p.T * .55) * 2.4).toFixed(2)}deg) translateY(${(Math.sin(p.T * .8) * 5).toFixed(1)}px)`;

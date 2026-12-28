@@ -10,7 +10,7 @@ assets/style.css        design and layout
 assets/boot.js          turns motion off early for visitors who ask for less of it
 assets/site.js          header, menu, inquiry form, pause button
 assets/motion.js        live water, steam, spray and shine drawn over the photos
-images/                 photos used on the site (factory-solar.jpg: Pexels photo 29923357, Pexels License)
+images/                 photos used on the site (Pexels License: factory-solar.jpg is photo 29923357, garden-cleaning.jpg is photo 36499028)
 .nojekyll               tells GitHub Pages to serve files as they are
 ```
 
