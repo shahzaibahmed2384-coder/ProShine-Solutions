@@ -4,21 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ProShine Solutions</title>
-<meta name="claude:search" content="Website for ProShine Solutions, a doorstep cleaning company offering solar panel, sofa and car cleaning in Wah Cantt, Taxila, Islamabad and Rawalpindi. Visitors browse services, see how booking works and send an inquiry by WhatsApp, phone or email. Navy, teal and white design with a full-width photo hero, like a local service business landing page.">
+<meta name="claude:search" content="Website for ProShine Solutions, a doorstep cleaning company offering solar panel, sofa and car cleaning in Wah Cantt, Taxila, Islamabad and Rawalpindi. Visitors browse services, see how booking works and send an inquiry by WhatsApp, phone or email. Fresh blue, white and lime design with real photos that move, like a local service business landing page.">
 <meta name="description" content="ProShine Solutions offers professional doorstep solar panel cleaning, sofa cleaning and car cleaning in Wah Cantt, Taxila, Islamabad and Rawalpindi. Call or WhatsApp +92 318 8336530.">
-<meta name="theme-color" content="#0B1F3A">
+<meta name="theme-color" content="#1E7FA0">
 <meta property="og:title" content="ProShine Solutions | Solar, Sofa &amp; Car Cleaning">
 <meta property="og:description" content="Doorstep solar panel, sofa and car cleaning in Wah Cantt, Taxila, Islamabad and Rawalpindi.">
 <meta property="og:image" content="images/hero-solar.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%230B1F3A'/%3E%3Cpath d='M24 8c1.4 7.6 4.4 10.6 12 12-7.6 1.4-10.6 4.4-12 12-1.4-7.6-4.4-10.6-12-12 7.6-1.4 10.6-4.4 12-12z' fill='%2314B8A6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <script>
-/* 3D needs motion allowed, WebGL and a reasonable device; everyone else gets the photo version */
-(function(){var q=location.search,off=/[?&]no3d/.test(q);try{off=off||localStorage.getItem('proshine3d')==='off'}catch(e){}
-if(!off&&(/[?&]force3d/.test(q)||(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(navigator.connection&&navigator.connection.saveData)&&!(navigator.deviceMemory&&navigator.deviceMemory<2)&&window.WebGL2RenderingContext)))document.documentElement.classList.add('gl')})();
+/* motion is off for visitors who ask for less of it, or who paused it */
+(function(){var c=document.documentElement.classList;c.add('js');try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||localStorage.getItem('proshine-still'))c.add('still')}catch(e){}})();
 </script>
 </head>
 <body>
@@ -38,133 +37,99 @@ if(!off&&(/[?&]force3d/.test(q)||(!matchMedia('(prefers-reduced-motion: reduce)'
 <symbol id="i-wa" viewBox="0 0 24 24"><path d="M20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.3 23.7l6.2-1.6A11.8 11.8 0 0 0 20.5 3.5zM12 21.6a9.7 9.7 0 0 1-5-1.4l-.3-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.6zm5.4-7.3c-.3-.2-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.6-2c-.2-.3 0-.5.1-.6l.4-.5.3-.5v-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.4 13.4 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.4z" fill="currentColor" stroke="none"/></symbol>
 <symbol id="i-logo" viewBox="0 0 48 48"><path d="M24 8c1.4 7.6 4.4 10.6 12 12-7.6 1.4-10.6 4.4-12 12-1.4-7.6-4.4-10.6-12-12 7.6-1.4 10.6-4.4 12-12z" fill="#14B8A6"/><path d="M35 29c.6 3 1.8 4.2 4.8 4.8-3 .6-4.2 1.8-4.8 4.8-.6-3-1.8-4.2-4.8-4.8 3-.6 4.2-1.8 4.8-4.8z" fill="#fff"/><circle cx="13" cy="35" r="2" fill="#5EEAD4"/></symbol>
 </svg>
-<canvas id="stage" aria-hidden="true"></canvas>
-<div id="veil" aria-hidden="true"></div>
-<div id="pins" aria-hidden="true"><span data-pin="Wah Cantt">Wah Cantt</span><span data-pin="Taxila">Taxila</span><span data-pin="Islamabad">Islamabad</span><span data-pin="Rawalpindi">Rawalpindi</span></div>
-
-<div class="top"><div class="wrap">
-<div class="l"><a href="mailto:shahzaibahmed2384@gmail.com"><svg class="ico"><use href="#i-mail"/></svg>shahzaibahmed2384@gmail.com</a><a href="tel:+923188336530"><svg class="ico"><use href="#i-phone"/></svg>+92 318 8336530</a></div>
-<span class="r"><svg class="ico"><use href="#i-pin"/></svg>Doorstep service: Wah Cantt · Taxila · Islamabad · Rawalpindi</span>
-</div></div>
-
-<header class="hdr" id="hdr"><div class="wrap">
-<a class="brand" href="#top" aria-label="ProShine Solutions home"><span class="mk"><svg><use href="#i-logo"/></svg></span><span><b>Pro<i>Shine</i> <em>Solutions</em></b><small>Making Everything Shine.</small></span></a>
+<header class="hdr" id="hdr"><div class="bar">
+<a class="brand" href="#top" aria-label="ProShine Solutions home"><span class="mk"><svg><use href="#i-logo"/></svg></span><span><b>Pro<i>Shine</i> <em>Solutions</em></b></span></a>
 <nav class="nav" id="nav" aria-label="Main">
-<a href="#solar">Solar</a><a href="#sofa">Sofa</a><a href="#car">Car</a><a href="#services">Services</a><a href="#how">How It Works</a><a href="#locations">Locations</a><a href="#contact">Contact</a>
+<a href="#solar">Solar</a><a href="#sofa">Sofa</a><a href="#car">Car</a><a href="#how">How It Works</a><a href="#locations">Locations</a><a href="#contact">Contact</a>
 </nav>
 <div class="hact">
-<a class="wa-sq" href="https://wa.me/923188336530" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg class="ico"><use href="#i-wa"/></svg></a>
-<a class="btn call" href="tel:+923188336530"><svg class="ico" style="width:18px;height:18px"><use href="#i-phone"/></svg>+92 318 8336530</a>
+<a class="pill" href="https://wa.me/923188336530" target="_blank" rel="noopener">Book now<span><svg class="ico"><use href="#i-wa"/></svg></span></a>
 <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span></button>
 </div>
-</div><span class="meter" aria-hidden="true"></span></header>
+</div></header>
 
 <main id="top">
-<section class="hero" id="hero"><div class="pane"><div class="wrap">
+<section class="hero" id="hero">
 <div class="copy">
-<h1 class="hd">Professional cleaning that makes everything <span>shine.</span></h1>
-<p class="lead">Solar panels, sofas and cars, cleaned by trained staff with professional equipment, right at your home, office or rooftop.</p>
-<p class="lead">Doorstep service in Wah Cantt, Taxila, Islamabad &amp; Rawalpindi</p>
-<div class="ctas">
-<a class="btn b-teal" href="https://wa.me/923188336530?text=Hi%20ProShine%20Solutions%2C%20I%20would%20like%20to%20book%20a%20cleaning%20service." target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>Book on WhatsApp</a>
-<a class="btn b-ghost" href="tel:+923188336530"><svg class="ico"><use href="#i-phone"/></svg>Call +92 318 8336530</a>
-</div>
-<div class="chips">
-<a href="#solar"><svg class="ico"><use href="#i-solar"/></svg>Solar Panels</a>
-<a href="#sofa"><svg class="ico"><use href="#i-sofa"/></svg>Sofas</a>
-<a href="#car"><svg class="ico"><use href="#i-car"/></svg>Cars</a>
+<h1 class="hd"><span class="ln"><span>Professional</span></span> <span class="ln"><span style="--i:1">cleaning that makes</span></span> <span class="ln"><span style="--i:2">everything shine.</span></span></h1>
+<p class="lead rv" style="--i:3">Solar panels, sofas and cars, cleaned by <b>trained staff with professional equipment</b>, right at your home, office or rooftop.</p>
+<div class="ctas rv" style="--i:4">
+<a class="btn b-white" href="https://wa.me/923188336530?text=Hi%20ProShine%20Solutions%2C%20I%20would%20like%20to%20book%20a%20cleaning%20service." target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>Book on WhatsApp</a>
+<a class="btn b-ghost" href="tel:+923188336530"><svg class="ico"><use href="#i-phone"/></svg>+92 318 8336530</a>
 </div>
 </div>
-<figure class="photo"><img src="images/hero-solar.jpg" alt="Worker in a hard hat cleaning solar panels with a long brush"></figure>
-</div></div></section>
+<figure class="pop" data-scene="worker"><img src="images/hero-solar.jpg" alt="Worker in a hard hat cleaning solar panels with a long brush" width="932" height="552"></figure>
+<div class="note rv" style="--i:5"><b>4 cities</b><span>Doorstep service in Wah Cantt, Taxila, Islamabad &amp; Rawalpindi</span></div>
+<button class="pause" id="pause" type="button" aria-pressed="false"><span aria-hidden="true"></span><b>Pause motion</b></button>
+</section>
 
-<section class="story" id="solar"><div class="pane"><div class="wrap">
+<div class="run" aria-hidden="true"><div><span>Solar Panel Cleaning</span><i></i><span>Sofa Cleaning</span><i></i><span>Car Cleaning</span><i></i><span>Stain Removal</span><i></i><span>Car Detailing</span><i></i><span>Doorstep Service</span><i></i></div><div><span>Solar Panel Cleaning</span><i></i><span>Sofa Cleaning</span><i></i><span>Car Cleaning</span><i></i><span>Stain Removal</span><i></i><span>Car Detailing</span><i></i><span>Doorstep Service</span><i></i></div></div>
+
+<div id="services">
+<div class="shead rv wrap"><h2 class="h2">Three specialist services. One spotless standard.</h2><p>Every service is done on site, at your doorstep, with the right equipment for the job.</p></div>
+<span class="at" id="solar"></span>
+<section class="panel solar"><div class="inner">
 <div class="copy">
-<h2 class="hd"><span class="ln"><span>Solar Panel</span></span> <span class="ln"><span style="--i:1">Cleaning</span></span></h2>
+<h2 class="h2 hd"><span class="ln"><span>Solar Panel</span></span> <span class="ln"><span style="--i:1">Cleaning</span></span></h2>
 <p class="lead rv" style="--i:2">Dust and bird droppings cut output. We restore your panels to peak efficiency safely.</p>
 <ul class="ticks rv" style="--i:3"><li><svg class="ico"><use href="#i-check"/></svg>Residential Solar Cleaning</li><li><svg class="ico"><use href="#i-check"/></svg>Commercial Solar Cleaning</li><li><svg class="ico"><use href="#i-check"/></svg>Solar Panel Deep Cleaning</li></ul>
-<ol class="stages rv" style="--i:4" aria-hidden="true"><li>Dust and droppings</li><li>Water and soft brush</li><li>Clear, reflective glass</li></ol>
-<div class="rv" style="--i:5"><a class="btn b-teal" href="https://wa.me/923188336530?text=Hi%20ProShine%20Solutions%2C%20I%20would%20like%20to%20book%20Solar%20Panel%20Cleaning." target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>Book Solar Panel Cleaning</a></div>
+<div class="rv" style="--i:4"><a class="btn b-white" href="https://wa.me/923188336530?text=Hi%20ProShine%20Solutions%2C%20I%20would%20like%20to%20book%20Solar%20Panel%20Cleaning." target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>Book Solar Panel Cleaning</a></div>
 </div>
-<figure class="photo"><img src="images/card-solar.jpg" alt="Solar panels being cleaned with a soft brush" loading="lazy" width="800" height="500"></figure>
-</div></div></section>
-
-<section class="story flip" id="sofa"><div class="pane"><div class="wrap">
+<figure class="pop" data-scene="panel"><img src="images/card-solar.jpg" alt="Solar panels being cleaned with a soft brush" width="800" height="500"></figure>
+</div></section>
+<span class="at" id="sofa"></span>
+<section class="panel sofa"><div class="inner">
 <div class="copy">
-<h2 class="hd"><span class="ln"><span>Sofa</span></span> <span class="ln"><span style="--i:1">Cleaning</span></span></h2>
+<h2 class="h2 hd"><span class="ln"><span>Sofa</span></span> <span class="ln"><span style="--i:1">Cleaning</span></span></h2>
 <p class="lead rv" style="--i:2">Fresh, hygienic sofas without moving them. Safe for fabric and leather.</p>
 <ul class="ticks rv" style="--i:3"><li><svg class="ico"><use href="#i-check"/></svg>Sofa Deep Cleaning</li><li><svg class="ico"><use href="#i-check"/></svg>Sofa Steam Cleaning</li><li><svg class="ico"><use href="#i-check"/></svg>Fabric and Leather Sofa Cleaning</li><li><svg class="ico"><use href="#i-check"/></svg>Stain Removal</li></ul>
-<ol class="stages rv" style="--i:4" aria-hidden="true"><li>Stained fabric</li><li>Extraction, seat by seat</li><li>Fresh, even colour</li></ol>
-<div class="rv" style="--i:5"><a class="btn b-teal" href="https://wa.me/923188336530?text=Hi%20ProShine%20Solutions%2C%20I%20would%20like%20to%20book%20Sofa%20Cleaning." target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>Book Sofa Cleaning</a></div>
+<div class="rv" style="--i:4"><a class="btn b-white" href="https://wa.me/923188336530?text=Hi%20ProShine%20Solutions%2C%20I%20would%20like%20to%20book%20Sofa%20Cleaning." target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>Book Sofa Cleaning</a></div>
 </div>
-<figure class="photo"><img src="images/card-sofa.jpg" alt="Technician deep cleaning a fabric sofa with an extractor" loading="lazy" width="1280" height="800"></figure>
-</div></div></section>
-
-<section class="story" id="car"><div class="pane"><div class="wrap">
+<figure class="pop" data-scene="sofa"><img src="images/card-sofa.jpg" alt="Technician deep cleaning a fabric sofa with an extractor" width="1280" height="800"></figure>
+</div></section>
+<span class="at" id="car"></span>
+<section class="panel car"><div class="inner">
 <div class="copy">
-<h2 class="hd"><span class="ln"><span>Car Cleaning</span></span> <span class="ln"><span style="--i:1">Services</span></span></h2>
+<h2 class="h2 hd"><span class="ln"><span>Car Cleaning</span></span> <span class="ln"><span style="--i:1">Services</span></span></h2>
 <p class="lead rv" style="--i:2">Showroom shine inside and out, washed and detailed where your car is parked.</p>
 <ul class="ticks rv" style="--i:3"><li><svg class="ico"><use href="#i-check"/></svg>Car Interior Cleaning</li><li><svg class="ico"><use href="#i-check"/></svg>Car Exterior Cleaning</li><li><svg class="ico"><use href="#i-check"/></svg>Car Deep Cleaning</li><li><svg class="ico"><use href="#i-check"/></svg>Car Detailing</li><li><svg class="ico"><use href="#i-check"/></svg>Doorstep Car Washing</li></ul>
-<ol class="stages rv" style="--i:4" aria-hidden="true"><li>Road dust</li><li>Foam, then rinse</li><li>Showroom shine</li></ol>
-<div class="rv" style="--i:5"><a class="btn b-teal" href="https://wa.me/923188336530?text=Hi%20ProShine%20Solutions%2C%20I%20would%20like%20to%20book%20Car%20Cleaning%20Services." target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>Book Car Cleaning</a></div>
+<div class="rv" style="--i:4"><a class="btn b-white" href="https://wa.me/923188336530?text=Hi%20ProShine%20Solutions%2C%20I%20would%20like%20to%20book%20Car%20Cleaning%20Services." target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>Book Car Cleaning</a></div>
 </div>
-<figure class="photo"><img src="images/card-car.jpg" alt="Technician pressure washing a car" loading="lazy" width="678" height="423"></figure>
-</div></div></section>
-
-<section class="finale" id="finale"><div class="pane"><div class="wrap">
-<h2 class="h2 rv">Making everything shine.</h2>
-<div class="strip">
-<a class="sc tilt" href="tel:+923188336530"><span class="bx"><svg class="ico"><use href="#i-phone"/></svg></span><span><small>Call us</small><b>+92 318 8336530</b></span></a>
-<a class="sc w tilt" href="https://wa.me/923188336530" target="_blank" rel="noopener"><span class="bx"><svg class="ico"><use href="#i-wa"/></svg></span><span><small>WhatsApp +92 318 8336530</small><b>Chat &amp; book now</b></span></a>
-<a class="sc e tilt" href="mailto:shahzaibahmed2384@gmail.com"><span class="bx"><svg class="ico"><use href="#i-mail"/></svg></span><span><small>Email us</small><b>shahzaibahmed2384@gmail.com</b></span></a>
-</div>
-</div></div></section>
-
-<section class="sec solid" id="services" data-cover><div class="wrap">
-<div class="shead rv"><h2 class="h2">Three specialist services. One spotless standard.</h2><p>Every service is done on site, at your doorstep, with the right equipment for the job.</p></div>
-<div class="cards" id="cards">
-<article class="card tilt rv">
-<div class="ph"><img src="images/card-solar.jpg" alt="Solar panels being cleaned with a soft brush" loading="lazy" width="800" height="500"></div>
-<div class="bd"><span class="badge"><svg class="ico"><use href="#i-solar"/></svg></span><h3>Solar Panel Cleaning</h3><p>Dust and bird droppings cut output. We restore your panels to peak efficiency safely.</p><ul class="ticks"><li><svg class="ico"><use href="#i-check"/></svg>Residential Solar Cleaning</li><li><svg class="ico"><use href="#i-check"/></svg>Commercial Solar Cleaning</li><li><svg class="ico"><use href="#i-check"/></svg>Solar Panel Deep Cleaning</li></ul><a class="btn b-out" href="https://wa.me/923188336530?text=Hi%20ProShine%20Solutions%2C%20I%20would%20like%20to%20book%20Solar%20Panel%20Cleaning." target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>Book Solar Panel Cleaning</a></div></article>
-<article class="card tilt rv">
-<div class="ph"><img src="images/card-sofa.jpg" alt="Technician deep cleaning a fabric sofa with an extractor" loading="lazy" width="1280" height="800"></div>
-<div class="bd"><span class="badge"><svg class="ico"><use href="#i-sofa"/></svg></span><h3>Sofa Cleaning</h3><p>Fresh, hygienic sofas without moving them. Safe for fabric and leather.</p><ul class="ticks"><li><svg class="ico"><use href="#i-check"/></svg>Sofa Deep Cleaning</li><li><svg class="ico"><use href="#i-check"/></svg>Sofa Steam Cleaning</li><li><svg class="ico"><use href="#i-check"/></svg>Fabric and Leather Sofa Cleaning</li><li><svg class="ico"><use href="#i-check"/></svg>Stain Removal</li></ul><a class="btn b-out" href="https://wa.me/923188336530?text=Hi%20ProShine%20Solutions%2C%20I%20would%20like%20to%20book%20Sofa%20Cleaning." target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>Book Sofa Cleaning</a></div></article>
-<article class="card tilt rv">
-<div class="ph"><img src="images/card-car.jpg" alt="Technician pressure washing a car" loading="lazy" width="678" height="423"></div>
-<div class="bd"><span class="badge"><svg class="ico"><use href="#i-car"/></svg></span><h3>Car Cleaning Services</h3><p>Showroom shine inside and out, washed and detailed where your car is parked.</p><ul class="ticks"><li><svg class="ico"><use href="#i-check"/></svg>Car Interior Cleaning</li><li><svg class="ico"><use href="#i-check"/></svg>Car Exterior Cleaning</li><li><svg class="ico"><use href="#i-check"/></svg>Car Deep Cleaning</li><li><svg class="ico"><use href="#i-check"/></svg>Car Detailing</li><li><svg class="ico"><use href="#i-check"/></svg>Doorstep Car Washing</li></ul><a class="btn b-out" href="https://wa.me/923188336530?text=Hi%20ProShine%20Solutions%2C%20I%20would%20like%20to%20book%20Car%20Cleaning%20Services." target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>Book Car Cleaning</a></div></article>
-</div>
+<figure class="pop" data-scene="car"><img src="images/card-car.jpg" alt="Technician pressure washing a car" width="678" height="423"></figure>
 </div></section>
 
-<section class="sec night" id="how"><div class="wrap">
+</div>
+
+<section class="how wrap" id="how">
 <h2 class="h2 rv">Spotless in three simple steps</h2>
 <div class="steps">
-<div class="step tilt rv" style="--i:0"><span class="n"><svg class="ico"><use href="#i-wa"/></svg></span><h3>Message or call us</h3><p>Tell us what needs cleaning and where you are, on WhatsApp or by phone.</p></div>
-<div class="step tilt rv" style="--i:1"><span class="n"><svg class="ico"><use href="#i-home"/></svg></span><h3>We come to your doorstep</h3><p>Our team arrives with all the equipment at a time that suits you.</p></div>
-<div class="step d tilt rv" style="--i:2"><span class="n"><svg class="ico"><use href="#i-check"/></svg></span><h3>Enjoy the shine</h3><p>Check the result before we leave. Clean panels, fresh sofas, a gleaming car.</p></div>
+<div class="step rv" style="--i:0"><svg class="ico"><use href="#i-wa"/></svg><h3>Message or call us</h3><p>Tell us what needs cleaning and where you are, on WhatsApp or by phone.</p></div>
+<div class="step rv" style="--i:1"><svg class="ico"><use href="#i-home"/></svg><h3>We come to your doorstep</h3><p>Our team arrives with all the equipment at a time that suits you.</p></div>
+<div class="step rv" style="--i:2"><svg class="ico"><use href="#i-check"/></svg><h3>Enjoy the shine</h3><p>Check the result before we leave. Clean panels, fresh sofas, a gleaming car.</p></div>
 </div>
+</section>
+
+<section class="why" id="why"><div class="wrap">
+<h2 class="h2 rv">Professional equipment. Careful hands.</h2>
+<dl>
+<div class="rv"><dt><svg class="ico"><use href="#i-home"/></svg>Doorstep service</dt><dd>We come to your home, office, rooftop or parking spot.</dd></div>
+<div class="rv"><dt><svg class="ico"><use href="#i-tool"/></svg>Pro-grade equipment</dt><dd>Steam extractors, pressure washers and soft-brush solar systems.</dd></div>
+<div class="rv"><dt><svg class="ico"><use href="#i-shield"/></svg>Safe products</dt><dd>Fabric-safe, panel-safe and paint-safe cleaning solutions.</dd></div>
+<div class="rv"><dt><svg class="ico"><use href="#i-cal"/></svg>Easy booking</dt><dd>Message on WhatsApp and get a time slot quickly.</dd></div>
+</dl>
 </div></section>
 
-<section class="sec night" id="why"><div class="wrap">
-<div class="whytop"><h2 class="h2 rv">Professional equipment. Careful hands.</h2><figure class="photo rv"><img src="images/hero-solar.jpg" alt="Worker in a hard hat cleaning solar panels with a long brush" loading="lazy"></figure></div>
-<div class="feats">
-<div class="feat tilt rv" style="--i:0"><span class="n"><svg class="ico"><use href="#i-home"/></svg></span><h3>Doorstep service</h3><p>We come to your home, office, rooftop or parking spot.</p></div>
-<div class="feat tilt rv" style="--i:1"><span class="n"><svg class="ico"><use href="#i-tool"/></svg></span><h3>Pro-grade equipment</h3><p>Steam extractors, pressure washers and soft-brush solar systems.</p></div>
-<div class="feat tilt rv" style="--i:2"><span class="n"><svg class="ico"><use href="#i-shield"/></svg></span><h3>Safe products</h3><p>Fabric-safe, panel-safe and paint-safe cleaning solutions.</p></div>
-<div class="feat tilt rv" style="--i:3"><span class="n"><svg class="ico"><use href="#i-cal"/></svg></span><h3>Easy booking</h3><p>Message on WhatsApp and get a time slot quickly.</p></div>
-</div>
-</div></section>
-
-<section class="sec night loc" id="locations"><div class="wrap">
+<section class="loc wrap" id="locations">
 <div class="t rv"><h2 class="h2">We come to you.</h2><p>Doorstep services are available across all four cities. Our team arrives with everything needed to finish the job on site.</p></div>
-<div class="cities rv" id="cities"><div class="city"><span class="n"><svg class="ico"><use href="#i-pin"/></svg></span><span><b>Wah Cantt</b><small>Doorstep available</small></span></div><div class="city"><span class="n"><svg class="ico"><use href="#i-pin"/></svg></span><span><b>Taxila</b><small>Doorstep available</small></span></div><div class="city"><span class="n"><svg class="ico"><use href="#i-pin"/></svg></span><span><b>Islamabad</b><small>Doorstep available</small></span></div><div class="city"><span class="n"><svg class="ico"><use href="#i-pin"/></svg></span><span><b>Rawalpindi</b><small>Doorstep available</small></span></div></div>
-</div></section>
+<ul class="cities"><li class="rv">Wah Cantt<small>Doorstep available</small></li><li class="rv">Taxila<small>Doorstep available</small></li><li class="rv">Islamabad<small>Doorstep available</small></li><li class="rv">Rawalpindi<small>Doorstep available</small></li></ul>
+</section>
 
-<section class="sec soft cta" data-cover><div class="wrap"><div class="box rv">
+<section class="cta"><div class="wrap"><div class="box rv">
 <div><h2>Ready to make it shine?</h2><p>Book solar, sofa or car cleaning at your doorstep today.</p></div>
 <div class="ctas"><a class="btn b-navy" href="https://wa.me/923188336530" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>Book on WhatsApp</a><a class="btn b-white" href="tel:+923188336530">Call +92 318 8336530</a></div>
 </div></div></section>
 
-<section class="sec soft contact" data-cover id="contact"><div class="wrap">
+<section class="contact" id="contact"><div class="wrap">
 <div class="t rv">
 <h2 class="h2">Book a clean or ask for a free quote.</h2>
 <p>Reach us the way that suits you best. WhatsApp is the fastest way to book.</p>
@@ -192,14 +157,14 @@ if(!off&&(/[?&]force3d/.test(q)||(!matchMedia('(prefers-reduced-motion: reduce)'
 </div></section>
 </main>
 
-<footer data-cover><div class="wrap">
+<footer><div class="wrap">
 <div class="g">
 <div class="c"><a class="brand" href="#top"><span class="mk"><svg><use href="#i-logo"/></svg></span><b>Pro<i>Shine</i> <em>Solutions</em></b></a><span>Making Everything Shine.</span></div>
 <div class="c"><span class="h">Services</span><a href="#solar">Solar Panel Cleaning</a><a href="#sofa">Sofa Cleaning</a><a href="#car">Car Cleaning</a></div>
 <div class="c"><span class="h">Areas</span><span>Wah Cantt · Taxila</span><span>Islamabad · Rawalpindi</span><span>Doorstep service</span></div>
 <div class="c"><span class="h">Contact</span><a href="mailto:shahzaibahmed2384@gmail.com">shahzaibahmed2384@gmail.com</a><a href="tel:+923188336530">+92 318 8336530</a><a href="https://wa.me/923188336530" target="_blank" rel="noopener">WhatsApp</a></div>
 </div>
-<div class="cp"><span>© <span id="yr">2026</span> ProShine Solutions. All rights reserved.</span><button class="mode" id="mode" type="button" hidden>Turn off 3D effects</button></div>
+<div class="cp"><span>© <span id="yr">2026</span> ProShine Solutions. All rights reserved.</span></div>
 </div></footer>
 
 <a class="fab" href="https://wa.me/923188336530" target="_blank" rel="noopener" aria-label="Chat with ProShine Solutions on WhatsApp"><svg class="ico"><use href="#i-wa"/></svg></a>
@@ -212,12 +177,8 @@ const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
 
 /* header, mobile menu, reading progress */
 const hdr=document.getElementById('hdr'),bur=document.getElementById('burger'),links=[...document.querySelectorAll('#nav a')];
-const stories=[...document.querySelectorAll('.story')];
-const onScroll=()=>{hdr.classList.toggle('scr',scrollY>10);
- root.style.setProperty('--read',(scrollY/Math.max(1,root.scrollHeight-innerHeight)).toFixed(4));
- for(const s of stories){const r=s.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/Math.max(1,r.height-innerHeight)));
-  s.querySelectorAll('.stages li').forEach((li,i)=>{const [a,b]=[[0,.1],[.1,.86],[.86,1]][i],f=Math.min(1,Math.max(0,(p-a)/(b-a)));li.style.setProperty('--f',f.toFixed(3));li.classList.toggle('on',f>0)})}
- let cur='';for(const a of links){const t=document.querySelector(a.hash).getBoundingClientRect();if(t.top<innerHeight*.5&&t.bottom>innerHeight*.5)cur=a.hash}
+const onScroll=()=>{hdr.classList.toggle('scr',scrollY>30);
+ let cur='';for(const a of links)if(document.querySelector(a.hash).getBoundingClientRect().top<innerHeight*.5)cur=a.hash;
  links.forEach(a=>a.hash===cur?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
 bur.addEventListener('click',()=>{const o=hdr.classList.toggle('open');bur.setAttribute('aria-expanded',o);bur.setAttribute('aria-label',o?'Close menu':'Open menu')});
@@ -226,11 +187,6 @@ links.forEach(a=>a.addEventListener('click',()=>{hdr.classList.remove('open');bu
 /* entrances */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv,.hd').forEach(el=>io.observe(el));
-
-/* cards lean towards the mouse */
-if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches)document.querySelectorAll('.tilt').forEach(el=>{
- el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.classList.add('live');el.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*9+'deg');el.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*7+'deg')});
- el.addEventListener('pointerleave',()=>{el.classList.remove('live');el.style.removeProperty('--rx');el.style.removeProperty('--ry')})});
 
 /* inquiry form */
 const form=document.getElementById('form'),err=document.getElementById('f-err'),done=document.getElementById('done');
@@ -253,20 +209,11 @@ form.addEventListener('submit',e=>{
 });
 document.getElementById('yr').textContent=new Date().getFullYear();
 
-/* 3D scene, with the photo version as fallback */
-const mode=document.getElementById('mode'),flat=()=>{root.classList.remove('gl','ready');onScroll()};
-const save=v=>{try{v?localStorage.setItem('proshine3d',v):localStorage.removeItem('proshine3d')}catch(e){}};
-const can=!!window.WebGL2RenderingContext;
-mode.hidden=!can||matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(root.classList.contains('gl')){
- addEventListener('proshine3d-lost',flat);
- const fail=()=>{flat();mode.hidden=true};
- const load=(src,next)=>{const s=document.createElement('script');s.src=src;s.onload=next;s.onerror=fail;document.body.append(s)};
- load('assets/three.min.js',()=>load('assets/scene.js',()=>{let ok=null;try{ok=ProShine3D.start(document.getElementById('stage'))}catch(e){console.error(e)}
-  if(ok)requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.add('ready')));else fail()}));
-}else mode.textContent='Turn on 3D effects';
-mode.addEventListener('click',()=>{save(root.classList.contains('gl')?'off':'');location.reload()});
+/* pause or play all motion */
+const pause=f('pause'),show=()=>{const s=root.classList.contains('still');pause.setAttribute('aria-pressed',s);pause.lastElementChild.textContent=s?'Play motion':'Pause motion'};show();
+pause.addEventListener('click',()=>{const s=root.classList.toggle('still');try{s?localStorage.setItem('proshine-still','1'):localStorage.removeItem('proshine-still')}catch(e){}show();dispatchEvent(new Event('proshine-motion'))});
 }
 </script>
+<script src="assets/motion.js"></script>
 </body>
 </html>

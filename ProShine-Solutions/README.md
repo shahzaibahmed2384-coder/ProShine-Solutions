@@ -7,19 +7,20 @@ Static website for ProShine Solutions: doorstep solar panel, sofa and car cleani
 ```
 index.html              page content, menu, inquiry form
 assets/style.css        design and layout
-assets/scene.js         the 3D scene (house, solar panels, sofa, car, city map)
-assets/three.min.js     Three.js r159, the only library (MIT, see three.LICENSE.txt)
+assets/motion.js        live water, steam, spray and shine drawn over the photos
 images/                 photos used on the site
 .nojekyll               tells GitHub Pages to serve files as they are
 ```
 
 No build step and no secrets are needed.
 
-## 3D experience
+## Moving photos
 
-- Scrolling moves one camera through one house: roof (solar), living room (sofa), driveway (car), then a city map.
-- Visitors get the photo version instead when 3D is not available, when their device asks for reduced motion or data saving, or when they press "Turn off 3D effects" in the footer.
-- For testing, add `?no3d` to the address for the photo version, or `?force3d` to skip those checks.
+- Each `<figure class="pop" data-scene="...">` in `index.html` shows one photo from `images/`. The photo files are never changed.
+- `assets/motion.js` lets the worker or car stand out above the frame, tilts the photo with the mouse, and draws the water, steam and spray.
+- If you replace a photo, its outline and effect positions in `SCENES` and `EFFECTS` (top of `motion.js`) must be updated too.
+- Visitors can press "Pause motion". Devices that ask for reduced motion start paused.
+- No libraries are used.
 
 ## Live site and automatic deployment
 
