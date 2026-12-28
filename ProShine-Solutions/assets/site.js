@@ -29,7 +29,7 @@ form.addEventListener('submit',e=>{
  f('f-phone').classList.toggle('err',!okPhone);f('f-phone').setAttribute('aria-invalid',!okPhone);
  if(!name||!okPhone){err.textContent=!name?'Please enter your name.':'Please enter a valid phone number.';done.classList.remove('on');f(!name?'f-name':'f-phone').focus();return}
  err.textContent='';
- const lines=['New inquiry for ProShine Solutions','Name: '+name,...(f('f-company').value.trim()?['Company: '+f('f-company').value.trim()]:[]),'Phone: '+phone,'City: '+f('f-city').value,'Service: '+f('f-service').value];
+ const lines=['New inquiry for ProShine Solutions','Name: '+name,...(f('f-company').value.trim()?['Company: '+f('f-company').value.trim()]:[]),'Phone: '+phone,'Area: '+f('f-city').value,'Service: '+f('f-service').value];
  const m=f('f-msg').value.trim(); if(m) lines.push('Message: '+m);
  const text=lines.join('\n');
  f('send-wa').href=wa(text);

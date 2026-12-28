@@ -1,6 +1,6 @@
 # ProShine Solutions website
 
-Static website for ProShine Solutions: doorstep solar panel, sofa and car cleaning in Wah Cantt, Taxila, Islamabad and Rawalpindi.
+Static website for ProShine Solutions: on-site solar, sofa, car, garden and general cleaning from Attock to Islamabad and Rawalpindi.
 
 ## Structure
 
