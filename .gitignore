@@ -1,0 +1,23 @@
+# Secrets and environment files - never commit
+.env
+.env.*
+*.pem
+*.key
+secrets/
+credentials*.json
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+
+# Dependencies and build output (if ever added)
+node_modules/
+dist/
+.cache/
+
+# Archives
+*.zip

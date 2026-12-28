@@ -5,17 +5,26 @@ Static website for ProShine Solutions: doorstep solar panel, sofa and car cleani
 ## Structure
 
 ```
-index.html      the whole site (HTML, CSS and JavaScript)
-images/         photos used on the site
-.nojekyll       tells GitHub Pages to serve files as they are
+index.html              page content, menu, inquiry form
+assets/style.css        design and layout
+assets/scene.js         the 3D scene (house, solar panels, sofa, car, city map)
+assets/three.min.js     Three.js r159, the only library (MIT, see three.LICENSE.txt)
+images/                 photos used on the site
+.nojekyll               tells GitHub Pages to serve files as they are
 ```
 
-No build step, no dependencies and no secrets are needed.
+No build step and no secrets are needed.
+
+## 3D experience
+
+- Scrolling moves one camera through one house: roof (solar), living room (sofa), driveway (car), then a city map.
+- Visitors get the photo version instead when 3D is not available, when their device asks for reduced motion or data saving, or when they press "Turn off 3D effects" in the footer.
+- For testing, add `?no3d` to the address for the photo version, or `?force3d` to skip those checks.
 
 ## Live site and automatic deployment
 
-The site is hosted on GitHub Pages from the `main` branch (root folder).
-Every push to `main` is deployed automatically within 1–2 minutes.
+The site is hosted on GitHub Pages from the `ProShine-Solutions` folder on the `main` branch (see `.github/workflows/deploy.yml`).
+Work on another branch is not published. Every push to `main` is deployed automatically within 1–2 minutes.
 
 ## Updating the site
 
