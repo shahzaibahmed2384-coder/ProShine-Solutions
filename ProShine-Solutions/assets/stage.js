@@ -14,7 +14,7 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const still = () => root.classList.contains('still');
 
 /* menu links come in one after another */
-$$('#nav a').forEach((a, i) => a.style.setProperty('--k', i));
+$$('.nmain a').forEach((a, i) => a.style.setProperty('--k', i));
 
 /* ---------- hero stage ---------- */
 const stage = $('#stage'), hero = $('#hero'), fig = hero && hero.querySelector('.pop'),

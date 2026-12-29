@@ -26,6 +26,7 @@ No build step and no secrets are needed.
 - If you replace a photo, its outline and effect positions in `SCENES` and `EFFECTS` (top of `motion.js`) must be updated too.
 - Visitors can press "Pause motion". Devices that ask for reduced motion start paused.
 - `assets/stage.js` keeps the hero on screen while scrolling moves the photo through three scenes (`PATH` and `WIN` at its top), and turns each service photo in from depth as its panel slides up. It only changes transform and opacity, and switches itself off when motion is paused or the hero does not fit the screen.
+- The header shows the main services. A lime marker follows the section on screen, and pointing at a service drops down its photo card, filled from that service's panel. The menu copies its list of other services from the All Services section, so change services only there.
 - No libraries are used.
 
 ## Customer reviews

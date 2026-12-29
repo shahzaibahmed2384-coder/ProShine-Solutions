@@ -17,8 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=9">
-<script src="assets/boot.js?v=9"></script>
+<link rel="stylesheet" href="assets/style.css?v=10">
+<script src="assets/boot.js?v=10"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"ProShine Solutions","slogan":"Making Everything Shine.","url":"https://shahzaibahmed2384-coder.github.io/ProShine-Solutions/","image":"https://shahzaibahmed2384-coder.github.io/ProShine-Solutions/images/hero-solar.jpg","telephone":"+923188336530","email":"shahzaibahmed2384@gmail.com","areaServed":["Attock","Hazro","Kamra","Hasan Abdal","Wah Cantt","Taxila","Tarnol","Islamabad","Rawalpindi"]}</script>
 </head>
 <body>
@@ -29,6 +29,9 @@
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
 <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17.2l-5.600 3.100 1.200-6.300L3 9.600l6.300-.8z"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-9 5-14 15-15 0 10-5 15-13 14"/><path d="M4 21c2-5 5-8 9-10"/></symbol>
+<symbol id="i-mill" viewBox="0 0 24 24"><path d="M3 20V10l6 4v-4l6 4V4h5v16z"/><path d="M8 17h2M13 17h2"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><path d="M17 14v6M14 17h6"/></symbol>
 <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
 <symbol id="i-solar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M3 10h18M9 4v12M15 4v12M12 16v4M8 20h8"/></symbol>
 <symbol id="i-sofa" viewBox="0 0 24 24"><path d="M4 11V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3"/><path d="M2 13a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v5H2z"/><path d="M5 18v2M19 18v2"/></symbol>
@@ -42,14 +45,19 @@
 </svg>
 <header class="hdr" id="hdr"><div class="bar">
 <a class="brand" href="#top" aria-label="ProShine Solutions home"><span class="mk"><svg><use href="#i-logo"/></svg></span><span><b>Pro<i>Shine</i> <em>Solutions</em></b></span></a>
-<nav class="nav" id="nav" aria-label="Main">
-<a href="#solar">Solar</a><a href="#sofa">Sofa</a><a href="#car">Car</a><a href="#garden">Garden</a><a href="#industry">Factories</a><a href="#all">All Services</a><a href="#locations">Locations</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a>
+<nav class="dock" id="dock" aria-label="Services"><span class="cap" aria-hidden="true"></span>
+<a href="#solar"><svg class="ico"><use href="#i-solar"/></svg>Solar</a><a href="#sofa"><svg class="ico"><use href="#i-sofa"/></svg>Sofa</a><a href="#car"><svg class="ico"><use href="#i-car"/></svg>Car</a><a href="#garden"><svg class="ico"><use href="#i-leaf"/></svg>Garden</a><a href="#industry"><svg class="ico"><use href="#i-mill"/></svg>Factories</a><a href="#all" aria-label="All services"><svg class="ico"><use href="#i-grid"/></svg>All</a>
 </nav>
 <div class="hact">
 <a class="pill" href="https://wa.me/923188336530" target="_blank" rel="noopener noreferrer">Book now<span><svg class="ico"><use href="#i-wa"/></svg></span></a>
 <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><b>Menu</b></button>
 </div>
+<div class="peek" id="peek" aria-hidden="true"><img alt=""><b></b><span></span></div>
 </div>
+<nav class="nav" id="nav" aria-label="Main">
+<div class="nmain"><a href="#solar">Solar</a><a href="#sofa">Sofa</a><a href="#car">Car</a><a href="#garden">Garden</a><a href="#industry">Factories</a><a href="#all">All Services</a><a href="#locations">Locations</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></div>
+<div class="nmore" id="nmore"></div>
+</nav>
 <div class="mfoot"><span>Making Everything Shine.</span><a href="tel:+923188336530">+92 318 8336530</a><a href="mailto:shahzaibahmed2384@gmail.com">shahzaibahmed2384@gmail.com</a><a href="https://wa.me/923188336530" target="_blank" rel="noopener noreferrer">WhatsApp</a></div></header>
 <div class="prog" aria-hidden="true"><i></i></div>
 <nav class="rail" aria-label="Page sections"><span class="track" aria-hidden="true"><i></i></span><a href="#top"><span>Start</span></a><a href="#solar"><span>Solar</span></a><a href="#sofa"><span>Sofa</span></a><a href="#car"><span>Car</span></a><a href="#garden"><span>Garden</span></a><a href="#industry"><span>Factories</span></a><a href="#all"><span>All services</span></a><a href="#locations"><span>Areas</span></a><a href="#reviews"><span>Reviews</span></a><a href="#contact"><span>Contact</span></a></nav>
@@ -236,9 +244,9 @@
 
 <a class="fab" href="https://wa.me/923188336530" target="_blank" rel="noopener noreferrer" aria-label="Chat with ProShine Solutions on WhatsApp"><svg class="ico"><use href="#i-wa"/></svg></a>
 
-<script src="assets/reviews.js?v=9"></script>
-<script src="assets/site.js?v=9"></script>
-<script src="assets/motion.js?v=9"></script>
-<script src="assets/stage.js?v=9"></script>
+<script src="assets/reviews.js?v=10"></script>
+<script src="assets/site.js?v=10"></script>
+<script src="assets/motion.js?v=10"></script>
+<script src="assets/stage.js?v=10"></script>
 </body>
 </html>
