@@ -12,7 +12,7 @@ const onScroll=()=>{hdr.classList.toggle('scr',scrollY>30);
  let cur='';for(const a of links)if(document.querySelector(a.hash).getBoundingClientRect().top<innerHeight*.5)cur=a.hash;
  links.forEach(a=>a.hash===cur?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
-const menu=o=>{hdr.classList.toggle('open',o);bur.setAttribute('aria-expanded',o);bur.setAttribute('aria-label',o?'Close menu':'Open menu')};
+const menu=o=>{hdr.classList.toggle('open',o);root.classList.toggle('lock',o);const t=bur.querySelector('b');if(t)t.textContent=o?'Close':'Menu';bur.setAttribute('aria-expanded',o);bur.setAttribute('aria-label',o?'Close menu':'Open menu')};
 bur.addEventListener('click',()=>menu(!hdr.classList.contains('open')));
 links.forEach(a=>a.addEventListener('click',()=>menu(false)));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&hdr.classList.contains('open')){menu(false);bur.focus()}});
