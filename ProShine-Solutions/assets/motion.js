@@ -1,6 +1,7 @@
 /* ProShine Solutions: live water, steam and shine on real photos.
    Each <figure class="pop" data-scene="..."> keeps its photo file untouched.
-   The subject is drawn again above the frame edge, so it stands out in 3D. */
+   The subject is drawn again above the frame edge on its own layer, and the
+   shadow, light and spray sit at other depths, so it stands out in 3D. */
 (() => {
 'use strict';
 const root = document.documentElement, TAU = Math.PI * 2;
@@ -137,14 +138,16 @@ const pops = [];
 function build(fig) {
   const s = SCENES[fig.dataset.scene], img = fig.querySelector('img'); if (!s || !img.naturalWidth) return;
   const body = document.createElement('div'); body.className = 'body'; const frame = document.createElement('div'); frame.className = 'frame';
-  const cut = s.cut / s.h * 100; frame.style.top = cut + '%'; fig.style.aspectRatio = s.w + '/' + s.h;
-  img.replaceWith(body); frame.append(img); body.append(frame);
+  const shade = document.createElement('div'), glare = document.createElement('div'); shade.className = 'shade'; glare.className = 'glare';
+  const cut = s.cut / s.h * 100; frame.style.top = shade.style.top = cut + '%'; fig.style.aspectRatio = s.w + '/' + s.h;
+  img.replaceWith(body); frame.append(img, glare); body.append(shade, frame);
   const fx = make(1, 1); fx.className = 'fx'; if (!s.front) fx.style.clipPath = `inset(${cut}% 0 0 0 round 26px)`;
   let out = null;
   if (s.shape) { out = make(s.w * 2, s.h * 2); out.className = 'out'; const g = ctxOf(out); g.imageSmoothingQuality = 'high'; g.scale(2, 2); trace(g, s.shape); g.clip(); g.drawImage(img, 0, 0, s.w, s.h); }
   s.front ? body.append(...(out ? [out] : []), fx) : body.append(fx, ...(out ? [out] : []));
+  if (out) out.style.transform = lift(24); fx.style.transform = lift(s.front ? 40 : 10);
   fig.classList.add('on');
-  const p = { fig, s, body, fx, g: ctxOf(fx), run: EFFECTS[fig.dataset.scene](s), seen: false, T: rnd(0, 5), mx: 0, my: 0, tx: 0, ty: 0 };
+  const p = { fig, s, body, fx, img, shade, glare, out, sy: 0, vy: 0, g: ctxOf(fx), run: EFFECTS[fig.dataset.scene](s), seen: false, T: rnd(0, 5), mx: 0, my: 0, tx: 0, ty: 0 };
   const size = () => { const w = fig.clientWidth, k = Math.min(devicePixelRatio || 1, 1.5); fx.width = Math.max(1, w * k); fx.height = Math.max(1, w * s.h / s.w * k); p.k = fx.width / s.w; };
   new ResizeObserver(() => { size(); if (still()) paint(p, .016); }).observe(fig); size();
   new IntersectionObserver(e => { p.seen = e[e.length - 1].isIntersecting; wake(); }).observe(fig);
@@ -159,6 +162,19 @@ function paint(p, dt) {
   for (const f of p.run) f(g, dt, p.T); g.globalAlpha = 1;
 }
 
+/* a panel leans back and darkens while the next one slides over it */
+const PER = 1300, stack = [...document.querySelectorAll('.panel')].map((el, i, a) => ({ el, next: a[i + 1], k: -1 }));
+function recede(reset) {
+  for (const s of stack) {
+    if (!s.next) continue;
+    const top = s.next.offsetTop - s.el.offsetTop, H = s.el.offsetHeight, k = reset || getComputedStyle(s.el).position !== 'sticky' ? 0 : Math.max(0, Math.min(1, 1 - top / H));
+    if (Math.abs(k - s.k) < .002) continue; s.k = k;
+    s.el.style.transform = k ? `perspective(1600px) rotateX(${(-k * 7).toFixed(2)}deg) scale(${(1 - k * .07).toFixed(4)})` : '';
+    s.el.style.setProperty('--dim', (k * .55).toFixed(3));
+  }
+}
+/* lifts a layer towards the viewer without changing its size at rest */
+const lift = z => `translateZ(${z}px) scale(${((PER - z) / PER).toFixed(4)})`;
 const still = () => root.classList.contains('still');
 let raf = 0, last = 0;
 function loop(now) {
@@ -168,13 +184,18 @@ function loop(now) {
     p.T += dt; paint(p, dt);
     p.tx += (p.mx - p.tx) * Math.min(1, dt * 4); p.ty += (p.my - p.ty) * Math.min(1, dt * 4);
     const r = p.fig.getBoundingClientRect(), v = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
-    p.body.style.transform = `perspective(1300px) rotateX(${(-p.ty * 5 + v * 9).toFixed(2)}deg) rotateY(${(p.tx * 8 + Math.sin(p.T * .55) * 2.4).toFixed(2)}deg) translateY(${(Math.sin(p.T * .8) * 5).toFixed(1)}px)`;
+    const vel = Math.max(-1, Math.min(1, (r.top - p.sy) / 40)); p.sy = r.top; p.vy += (vel - p.vy) * Math.min(1, dt * 5);
+    const lean = Math.max(-1, Math.min(1, v)), rx = -p.ty * 8 + lean * 15 + p.vy * 5, ry = p.tx * 13 + Math.sin(p.T * .55) * 3.6;
+    p.body.style.transform = `perspective(${PER}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(${(Math.sin(p.T * .8) * 6).toFixed(1)}px)`;
+    p.shade.style.transform = `translateZ(-70px) translate(${(-ry * 1.6).toFixed(1)}px,${(34 + rx * 1.2).toFixed(1)}px)`;
+    p.glare.style.transform = `translate(${(ry * 3.2).toFixed(1)}%,${(-rx * 2.4).toFixed(1)}%)`;
+    if (!p.s.shape) p.img.style.transform = `scale(1.09) translate(${(-ry * .22).toFixed(2)}%,${(rx * .16).toFixed(2)}%)`;
   }
-  if (any && !still() && !document.hidden) raf = requestAnimationFrame(loop);
+  recede(still()); if (any && !still() && !document.hidden) raf = requestAnimationFrame(loop);
 }
 const wake = () => { if (!raf && !still() && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(loop); } };
 document.addEventListener('visibilitychange', wake);
-addEventListener('proshine-motion', wake);
+addEventListener('proshine-motion', () => { if (still()) recede(true); wake(); });
 
 document.querySelectorAll('figure.pop').forEach(f => { const i = f.querySelector('img'); i.complete && i.naturalWidth ? build(f) : i.addEventListener('load', () => build(f), { once: true }); });
 })();

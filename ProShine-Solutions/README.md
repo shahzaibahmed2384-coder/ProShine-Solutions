@@ -9,6 +9,8 @@ index.html              page content, menu, inquiry form
 assets/style.css        design and layout
 assets/boot.js          turns motion off early for visitors who ask for less of it
 assets/site.js          header, menu, inquiry form, pause button
+assets/reviews.js       real customer reviews shown on the page (empty until you add some)
+404.html                page shown for a wrong web address
 assets/motion.js        live water, steam, spray and shine drawn over the photos
 images/                 photos used on the site (Pexels License: factory-solar.jpg is photo 29923357, garden-cleaning.jpg is photo 36499028)
 .nojekyll               tells GitHub Pages to serve files as they are
@@ -24,10 +26,15 @@ No build step and no secrets are needed.
 - Visitors can press "Pause motion". Devices that ask for reduced motion start paused.
 - No libraries are used.
 
+## Customer reviews
+
+Customers fill in the review form and send it to you on WhatsApp. To show a review, add one line to `assets/reviews.js`. The average rating and count update by themselves. Only add real reviews whose sender agreed to have them shown.
+
 ## Standards
 
 - New service sections reuse the shared panel: `.panel > .inner > .copy + figure.pop`, with a `.ticks` list and one white button. Do not give one section its own layout.
 - Scripts live in `assets/`. The Content Security Policy in `index.html` blocks inline scripts and inline styles, and any outside host except Google Fonts.
+- When a file in `assets/` changes, raise the `?v=` number in `index.html` and `404.html`, so visitors do not get an old copy.
 - The deploy workflow pins each GitHub Action to an exact commit.
 
 ## Live site and automatic deployment
