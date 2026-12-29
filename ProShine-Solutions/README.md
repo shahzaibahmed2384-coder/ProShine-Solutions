@@ -12,6 +12,7 @@ assets/site.js          header, menu, inquiry form, pause button
 assets/reviews.js       real customer reviews shown on the page (empty until you add some)
 404.html                page shown for a wrong web address
 assets/motion.js        live water, steam, spray and shine drawn over the photos
+assets/stage.js         scroll journey: hero scenes, photos turning in from depth, progress rail, Start again
 images/                 photos used on the site (Pexels License: factory-solar.jpg is photo 29923357, garden-cleaning.jpg is photo 36499028)
 .nojekyll               tells GitHub Pages to serve files as they are
 ```
@@ -24,6 +25,7 @@ No build step and no secrets are needed.
 - `assets/motion.js` lets the worker or car stand out above the frame, tilts the photo with the mouse, and draws the water, steam and spray.
 - If you replace a photo, its outline and effect positions in `SCENES` and `EFFECTS` (top of `motion.js`) must be updated too.
 - Visitors can press "Pause motion". Devices that ask for reduced motion start paused.
+- `assets/stage.js` keeps the hero on screen while scrolling moves the photo through three scenes (`PATH` and `WIN` at its top), and turns each service photo in from depth as its panel slides up. It only changes transform and opacity, and switches itself off when motion is paused or the hero does not fit the screen.
 - No libraries are used.
 
 ## Customer reviews
